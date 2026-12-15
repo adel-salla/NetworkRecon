@@ -108,7 +108,3 @@ These thresholds can be adjusted in `PortScanDetector`.
 NetRecon is intended for educational purposes and authorized network monitoring.
 
 Only scan and monitor networks and devices you own or have explicit permission to test.
-
-## Project Status
-
-NetRecon is under development. Additional detection mechanisms, improved traffic analysis, and reporting capabilities may be added in future iterations.
