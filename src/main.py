@@ -1,23 +1,18 @@
-from discovery.scanner import scanPorts, parsePortResults
+from analyzer.traffic import capture_packets, analyze_packet
 
 
 def main():
-    ip = input("Enter target IP: ")
+    interface = input("Network interface: ")
 
-    print("\nScanning ports...")
+    print("[*] Capturing packets...")
 
-    xml_output = scanPorts(ip, "80-100")
-    ports = parsePortResults(xml_output)
+    packets = capture_packets(interface, count=20)
 
-    print(f"\nFound {len(ports)} ports:\n")
+    for packet in packets:
+        info = analyze_packet(packet)
 
-    for port in ports:
-        print(f"Port: {port["port"]}")
-        print(f"Protocol: {port["protocol"]}")
-        print(f"State: {port["state"]}")
-        print(f"Service: {port["service"]}")
-        print(f"Version: {port["version"]}")
-        print("-" * 30)
+        if info:
+            print(info)
 
 
 if __name__ == "__main__":
